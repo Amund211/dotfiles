@@ -67,7 +67,7 @@ filter_reviewed() {
 		exit 1
 	fi
 
-	filter="select(.author.login == \"$github_username\" and any(.reviews[]; .author.login != \"$github_username\" and .author.login != \"copilot-pull-request-reviewer\" and .author.login != \"cursor\"))"
+	filter="select(.author.login == \"$github_username\" and any(.reviews[]; .author.login != \"$github_username\" and .author.login != \"copilot-pull-request-reviewer\" and .author.login != \"cursor\" and .author.login != \"claude\"))"
 
 	jq -c "$filter"
 }
@@ -338,6 +338,27 @@ tests() {
   "url": "https://github.com/org/repo/pull/1234"
 }'
 	if ! run_test 'reviewed_by_cursor_bot -> exclude' "$reviewed_by_cursor_bot" 'filter_reviewed' 'Amund211' '0'; then
+		return 1
+	fi
+
+	reviewed_by_claude_bot='{
+  "author": {
+    "login": "Amund211"
+  },
+  "reviewRequests": [],
+  "reviews": [
+    {
+      "author": {
+        "login": "claude"
+      },
+      "body": "**Nothing blocking.** The comments below are optional suggestions.",
+      "state": "COMMENTED"
+    }
+  ],
+  "title": "some-title",
+  "url": "https://github.com/org/repo/pull/1234"
+}'
+	if ! run_test 'reviewed_by_claude_bot -> exclude' "$reviewed_by_claude_bot" 'filter_reviewed' 'Amund211' '0'; then
 		return 1
 	fi
 
