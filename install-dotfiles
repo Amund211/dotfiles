@@ -189,6 +189,51 @@ install_symlink() {
 	create "Linked $target -> $shown"
 }
 
+# install_screenlayout
+# Links ~/.screenlayout to screenlayout/<host>, or to screenlayout/fallback if
+# this host has none. An untracked ~/.screenlayout is never touched: we only
+# print how to migrate it.
+install_screenlayout() {
+	local host target dir shown cur=""
+	host="$(uname -n)"
+	target="$HOME/.screenlayout"
+	dir="$REPO/screenlayout/$host"
+	[ -e "$dir" ] || dir="$REPO/screenlayout/fallback"
+	shown="${dir#"$HOME"/}"
+
+	if [ -L "$target" ]; then
+		cur="$(readlink "$target")"
+		if [ "$cur" = "$dir" ]; then
+			skip "$target already links to $shown, nothing to do"
+			return 0
+		fi
+	fi
+
+	# Untracked: a real dir/file, or a link that is not into the repo.
+	if [ -e "$target" ] && { [ ! -L "$target" ] || [ "${cur#"$REPO"/screenlayout/}" = "$cur" ]; }; then
+		warn "$target holds untracked screen layouts; leaving it as-is."
+		if [ -e "$REPO/screenlayout/$host" ]; then
+			warn "  screenlayout/$host is already tracked. Compare, keep what you need, then remove $target and re-run:"
+			warn "    diff -r $target $REPO/screenlayout/$host"
+		else
+			warn "  To track them, run this, commit, and re-run install:"
+			warn "    mv $target $REPO/screenlayout/$host"
+		fi
+		return 0
+	fi
+
+	if [ "$DRY_RUN" = 1 ]; then
+		create "[dry-run] would link $target -> $shown"
+		return 0
+	fi
+	# Only our own (or a dangling) link remains here.
+	if [ -L "$target" ]; then
+		rm "$target"
+	fi
+	ln -s "$dir" "$target"
+	create "Linked $target -> $shown"
+}
+
 # remove_bash_profile
 # A ~/.bash_profile would shadow ~/.profile for login bash shells, so the
 # desired state is that it is absent. Remove it (backed up first) if present.
@@ -227,4 +272,5 @@ else
 fi
 install_symlink "$HOME/.config/clipcat/clipcatd.toml" "$REPO/clipcat/clipcatd.toml"
 install_symlink "$HOME/.config/clipcat/clipcat-menu.toml" "$REPO/clipcat/clipcat-menu.toml"
+install_screenlayout
 remove_bash_profile

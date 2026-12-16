@@ -1,0 +1,3 @@
+#!/bin/sh
+# Used on hosts without screenlayout/<host>/.
+xrandr --auto
