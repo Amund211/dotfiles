@@ -1,17 +1,20 @@
 #! /usr/bin/sh
 
-# Prompt user to select an audio sink using dmenu
-# Sets selected sink as default, and switches all
-# sink-inputs to use that sink using pactl
+# Prompt user to select an audio output using dmenu: first the names from
+# this host's audio map (~/.screenlayout/audio-outputs), then the live sinks
+# that are not in the map. minecraft_sink is never shown.
 
-OUTPUT="$(pactl list short sinks |
-	awk -F "\t" "{print \$2}" | dmenu -i -p "Select a sink")"
+MAP="$HOME/.screenlayout/audio-outputs"
 
-pactl set-default-sink "$OUTPUT" >/dev/null 2>&1
+list() {
+	MAPPED=""
+	if [ -r "$MAP" ]; then
+		awk '!/^#/ && NF { print $1 }' "$MAP"
+		MAPPED="$(awk '!/^#/ && NF { print $5 }' "$MAP")"
+	fi
+	pactl list short sinks | cut -f2 | grep -vxF -e minecraft_sink -e "$MAPPED"
+}
 
-#sed "s/alsa_output.//" | \
-#awk -v len=40 '{ if (length($0) > len) print substr($0, 1, len-3) "..."; else print; }'
+NAME="$(list | dmenu -i -p "Select an audio output")"
 
-for playing in $(pactl list short sink-inputs | awk "{print \$1}"); do
-	pactl move-sink-input "$playing" "$OUTPUT" >/dev/null 2>&1
-done
+[ -n "$NAME" ] && exec "$HOME/.dotfiles/scripts/audio-out.sh" "$NAME"

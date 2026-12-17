@@ -2,6 +2,9 @@
 
 case "$(uname -n)" in
 miniluv)
+	# Before the exec below
+	/usr/bin/dunst &
+
 	nagaIDs=$(xinput --list | awk '/Razer Razer Naga Trinity  .*pointer/ {print $7}' | sed 's/id=\(.*\)/\1/')
 
 	nagaID=$(echo -n $nagaIDs | python -c "import sys;print(min(int(i) for i in sys.stdin.readline().split(' ')))")
