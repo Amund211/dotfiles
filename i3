@@ -139,8 +139,7 @@ bindsym $mod+Shift+p exec --no-startup-id "~/.dotfiles/scripts/poweroptions.sh '
 bindsym $mod+o exec --no-startup-id "~/.dotfiles/scripts/screensel.sh"
 
 # Sink-options
-bindsym $mod+XF86AudioRaiseVolume exec --no-startup-id "~/.dotfiles/scripts/sinksel.sh"
-bindsym $mod+XF86AudioLowerVolume exec --no-startup-id "~/.dotfiles/scripts/sourcesel.sh"
+bindsym $mod+Shift+o exec --no-startup-id "~/.dotfiles/scripts/sinksel.sh"
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
@@ -197,11 +196,6 @@ bindsym $mod+Shift+l move right
 bindsym $mod+Shift+q kill
 bindsym $mod+q kill
 
-# Resizing outside of resize mode
-bindsym $mod+Shift+y resize shrink width 10 px or 10 ppt
-bindsym $mod+Shift+u resize grow height 10 px or 10 ppt
-bindsym $mod+Shift+i resize shrink height 10 px or 10 ppt
-bindsym $mod+Shift+o resize grow width 10 px or 10 ppt
 # resize window (you can also use the mouse for that)
 mode "resize" {
         # These bindings trigger as soon as you enter the resize mode
