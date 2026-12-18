@@ -1,10 +1,10 @@
 #! /usr/bin/sh
 
 # Prompt user to select an audio output using dmenu: first the names from
-# this host's audio map (~/.screenlayout/audio-outputs), then the live sinks
-# that are not in the map. minecraft_sink is never shown.
+# this host's audio map (screenlayout/<host>/audio-outputs), then the live
+# sinks that are not in the map. minecraft_sink is never shown.
 
-MAP="$HOME/.screenlayout/audio-outputs"
+MAP="$("$HOME/.dotfiles/scripts/screenlayout-dir")/audio-outputs"
 
 list() {
 	MAPPED=""

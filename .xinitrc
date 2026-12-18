@@ -71,7 +71,7 @@ fi
 # exec xterm -geometry 80x66+0+0 -name login
 
 # Setting the default screenlayout
-~/.screenlayout/default
+"$(~/.dotfiles/scripts/screenlayout-dir)/default"
 
 # hopefully start i3 with X
 exec i3 -c ~/.dotfiles/i3

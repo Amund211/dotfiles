@@ -1,0 +1,8 @@
+#! /usr/bin/sh
+
+# Prints this host's layout dir: screenlayout/<host>, or screenlayout/fallback.
+
+repo="$(dirname "$(dirname "$(readlink -f "$0")")")"
+dir="$repo/screenlayout/$(uname -n)"
+[ -d "$dir" ] || dir="$repo/screenlayout/fallback"
+echo "$dir"

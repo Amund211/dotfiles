@@ -1,11 +1,11 @@
 #! /usr/bin/sh
 
 # Usage: audio-out.sh <name|sink>
-# Sends all audio to <name> from ~/.screenlayout/audio-outputs (per host),
+# Sends all audio to <name> from screenlayout/<host>/audio-outputs,
 # or to a sink that is not in the map (no profile change, no port wait).
 # Streams on minecraft_sink stay there: OBS records that sink on its own track.
 
-MAP="$HOME/.screenlayout/audio-outputs"
+MAP="$("$HOME/.dotfiles/scripts/screenlayout-dir")/audio-outputs"
 LOG="$HOME/.cache/audio-out.log"
 SKIP_SINK="minecraft_sink"
 NAME="$1"
