@@ -101,4 +101,6 @@ pactl list short sink-inputs | awk -v skip="$SKIP_INDEX" '$2 != skip { print $1 
 	done
 
 log "OK $SINK"
+# The i3blocks volume block shows the default sink, but refreshes only on signal 10
+pkill -RTMIN+10 i3blocks
 notify "audio-out" "Audio: $NAME"
