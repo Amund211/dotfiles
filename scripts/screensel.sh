@@ -3,7 +3,8 @@
 # default first, so mod+o, Enter always restores a known-good layout.
 dir=~/.screenlayout
 choice=$({
-	[ -x "$dir/default" ] && echo "$dir/default"
-	find -L "$dir" -type f -executable ! -name default | sort
+	[ -x "$dir/default" ] && echo default
+	find -L "$dir" -maxdepth 1 -type f -executable ! -name default -printf '%f\n' | sort
 } | dmenu -i -p "Select a screen layout") || exit
-"$choice"
+# dmenu also accepts typed text: run only a real layout
+[ -n "$choice" ] && [ -x "$dir/$choice" ] && [ "$(basename -- "$choice")" = "$choice" ] && "$dir/$choice"
